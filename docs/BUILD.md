@@ -7,7 +7,7 @@ How to print and put together one tool changer: the master on the arm, one tool 
 ## 1. What you need
 
 - **Printed parts:** BOM section A (master, tool coupler, dock, R1 dock kit) and section D (FR1 tool). About 645 g of PLA for section A plus ~92 g of PLA and ~20 g of TPU for FR1 (plus 1.2 g of TPU pads in section A).
-- **Bought parts:** 9 steel dowels 3 x 12, 3 steel balls 5/32 in, 3 springs 5 x 0.7 x 10, 15 M3 heat-set inserts (4.0 bore x 6.7), 1 N52 magnet 6 x 3, M3 screws (table below), 1-2 C-clamps (to fix the dock frame to the table edge), double-sided tape, PTFE grease, CA gel.
+- **Bought parts:** 9 steel dowels 3 x 12, 3 steel balls 5/32 in, 3 springs 5 x 0.7 x 10, 15 M3 heat-set inserts (about 5.7 mm long, into 4.0 mm holes), 1 N52 magnet 6 x 3, M3 screws (table below), 1-2 C-clamps (to fix the dock frame to the table edge), double-sided tape, PTFE grease, CA gel.
 - **Tools:** 2 mm and 2.5 mm hex keys, a soldering iron for the inserts (a printed stand keeps the iron straight), flush cutters, a printer that also prints TPU.
 - **An SO-101 follower arm.** The master replaces the stock gripper body; the gripper servo moves into the master's cage.
 
@@ -90,7 +90,7 @@ The order below comes from the CAD notes (to confirm against the built arm).
 ![Twist-lock sequence](diagrams/twist_lock_sequence.png)
 
 1. **Ring.** The 6 dowels (#18) went in at the print pause. If you printed without the pause, glue them into the V grooves with CA gel, fully seated.
-2. **Plungers.** CA one steel ball (#17) into the cup of each printed plunger (#16). Drop a spring (#15) and then a plunger into each of the ring's 3 pockets.
+2. **Plungers.** CA one steel ball (#17) into the cup of each printed plunger (#16). Drop a plunger into each of the ring's 3 pockets, ball end first through the narrow guide, then a spring (#15) on top of its head; the cage floor (step 6) closes the pocket over the spring.
 3. **Hub.** Take the stock gripper parts off the wrist-roll horn. Screw the hub (#3) onto the horn with 4x M3 x 6 from below, through the deep wells; this is done on the bench before the servo goes in, because the servo covers the wells.
 4. **Servo into the cage.** Seat the gripper servo (#7) in the cage (#12) with the TPU back pad (#6) at the near end. Put the TPU shim (#9) over the far end, then the strap (#8), and screw the strap down with 2x M3 x 8 into the cage-boss inserts. Plug the servo cable in; the hub has a plug well beside it.
 5. **Blade carrier.** Screw the carrier (#21) onto the gripper servo horn with 4x M3 x 5.
