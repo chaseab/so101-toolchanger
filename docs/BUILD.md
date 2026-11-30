@@ -55,7 +55,7 @@ Don't print `master_dowels_v4.stl`, `tool_fr1/pins.stl` or `tool_gt1/gt_pins.stl
 
 ## 3. Heat-set inserts
 
-All 15 are M3, 4.0 mm bore x 6.7 mm long. Press each one in square with the soldering iron and let it sit flush. The master's bores have a small relief at the mouth so the melt doesn't lift the face.
+All 15 are M3 inserts about 5.7 mm long, pressed into 4.0 mm holes 6.7 mm deep. Press each one in square with the soldering iron and let it sit flush. The master's bores have a small relief at the mouth so the melt doesn't lift the face.
 
 | Part | Inserts | Side |
 |---|---|---|
