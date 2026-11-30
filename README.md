@@ -59,7 +59,7 @@ Bought parts for one build:
 | Chrome steel ball 5/32 in | 3 | plunger tips |
 | Compression spring 5 x 0.7 x 10 mm | 3 | plungers |
 | M3 x 10 countersunk screw | 8 | coupling plate (4), dock clamp bars (4) |
-| M3 heat-set insert 4.0 x 6.7 | 15 | arm side 7, tool neck 4, dock frame 4 |
+| M3 heat-set insert, about 5.7 mm long, in a 4.0 x 6.7 mm hole | 15 | arm side 7, tool neck 4, dock frame 4 |
 | M3 button-head screws (M3x5/6/8) | 13 | arm side |
 | M3 x 40 socket screw | 2 | servo cage to hub |
 | Double-sided tape discs / strips | 2 / 2 | dock R1 kit |
