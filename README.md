@@ -43,9 +43,9 @@ The v5 dock retrofit (stop pads, cradle columns and the R2 head option), drawn w
 ([SVG version](docs/diagrams/dock_v5_retrofit.svg))
 
 ## Earlier footage
-[![Manual swap (teleop), Oct 30](docs/media/manual_swap_preview.gif)](https://github.com/chaseab/so101-toolchanger/releases/download/media-2026-10-30/manual_swap_teleop_multicam.mp4)
+[![Picking up a tool from the dock, arm steered by hand, Oct 30](docs/media/manual_swap_preview.gif)](https://github.com/chaseab/so101-toolchanger/releases/download/media-2026-10-30/manual_swap_teleop_multicam.mp4)
 
-Oct 30: a person drives the arm (teleop) to pick up a tool from the dock, three synced cameras, mostly sped up, no sound. [Video](https://github.com/chaseab/so101-toolchanger/releases/download/media-2026-10-30/manual_swap_teleop_multicam.mp4).
+Oct 30: the arm, steered by hand, picks up a tool from the dock; three synced cameras, mostly sped up, no sound. [Video](https://github.com/chaseab/so101-toolchanger/releases/download/media-2026-10-30/manual_swap_teleop_multicam.mp4).
 
 ## Bill of materials
 **One tool changer (master + 1 tool coupler + 1 dock) = 19 printed parts (22 pieces, about 646 g) plus hardware.** Master 9 parts (11 pieces), tool coupler 3, dock 4 plus the 3-part R1 retrofit kit (4 pieces). Older versions, alternates, test coupons, the optional R2 dock head and T-gauge, and the future tools are not counted. Full table with sizes, grams, filament, exact listings we bought and generic search links: [docs/BOM.md](docs/BOM.md) (and `docs/BOM.csv`). It has four sections: A one tool changer, B per extra tool, C optional and future, D the FR1 gripper tool.
@@ -74,7 +74,7 @@ Each part, with its exact listing where we have one, is in [docs/BOM.md](docs/BO
 - Design notes, lock-torque numbers and test results: `docs/DESIGN_v4.md`; bench procedure: `docs/RUNBOOK.html`.
 
 ## Run the scripted cycle
-The runner that produced the Nov 2 100-cycle results is in `swap/` (controller `nudge_web.py`, runner `cycle.py`, program registry `programs.py`, paths in `swap/paths/` and `swap/programs/P11/`). It is the version used for runs `c1102_205018` / `c1102_215723`; [`swap/RUNNER.md`](swap/RUNNER.md) lists the small differences (temperature filter v1 vs v2) and what was removed for publication.
+The runner that produced the Nov 2 100-cycle results is in `swap/` (controller `nudge_web.py`, runner `cycle.py`, program registry `programs.py`, paths in `swap/paths/` and `swap/programs/P11/`). It is the version used for the Nov 2 run; [`swap/RUNNER.md`](swap/RUNNER.md) lists what was removed for publication.
 
 1. `cd swap && cp config.example.json config.json`, then set `port`, `capture_dir` and `calibration` (your LeRobot follower calibration).
 2. `mkdir logs refs`, then start the controller in its own terminal: `python -u nudge_web.py` (no motion on start).
