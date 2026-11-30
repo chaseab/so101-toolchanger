@@ -1,6 +1,6 @@
 # P11 cycle runner: the code behind the Nov 2 100-cycle run
 
-This is the scripted pick + put-back runner that produced the results in `../data/` (runs `c1102_205018` and `c1102_215723`, Nov 2 2026, 20:50-22:07). It is the code as it stood at the end of that run. It was rebuilt from timestamped backups and then scrubbed of machine-specific settings, which moved into `config.json`.
+This is the scripted pick + put-back runner that produced the results in `../data/` (the Nov 2 2026 run, 20:50-22:07). It is the code as it stood at the end of that run. It was rebuilt from timestamped backups and then scrubbed of machine-specific settings, which moved into `config.json`.
 
 ## Files
 | File | Role |
@@ -33,7 +33,7 @@ Needs Python 3.10, numpy, opencv-python, Pillow, `feetech-servo-sdk` (scservo_sd
 **Safety:** this moves a real arm at speed. The paths are taught for one dock pose on one bench; on another setup they must be re-taught or regenerated before any real run. Keep a hand near the power switch for the first cycles.
 
 ## Differences from what ran
-- Run `c1102_205018` used temperature filter v1 in `nudge.py`: a reading counted once two reads ~0.6 s apart agreed. Its one abort came from a misread that passed that filter (elbow 56 C, then 150 C; real ~47 C). Filter v2 was added at 21:56-21:58 and is the one committed here: a jump of more than 5 C must repeat for 3 reads, and anything over 90 C is ignored. `c1102_215723` ran with v2. The v1 lines are:
+- `nudge.py` here has the final temperature filter from that night: a jump of more than 5 C must repeat for 3 reads, and anything over 90 C is ignored. A simpler filter (a reading counted once two reads ~0.6 s apart agreed) was in place earlier in the session. Its lines are:
   ```python
   prev = getattr(self, "_traw", raw); self._traw = raw
   conf = np.minimum(raw, prev); self.temps = [int(x) for x in conf]; self.temps_raw = [int(x) for x in raw]
