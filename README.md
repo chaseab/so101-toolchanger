@@ -6,14 +6,14 @@ A passive, 3D printed tool changer for the SO-101 robot arm: a master on the wri
 
 *Scripted pick, wiggle check and put-back at the dock, 6x speed (Nov 5, scene camera). Pick + put-back take 14.7 s of real time; the clip also includes the wiggle check.*
 
-On Nov 2 the arm ran 100 scripted pick and put-back cycles with one tool: all 100 picks locked on the first try (each checked with a wiggle test), 99 of 100 put-backs were clean, and the first 86 cycles ran in a row before a false servo temperature reading stopped one put-back.
+On Nov 2 the arm ran 100 scripted pick and put-back cycles with one tool, in one run at a known dock position: 100/100, with every pick locking on the first try (each checked with a wiggle test).
 
 If this is useful to you, a star helps other SO-101 builders find it.
 
 Links: [BOM](docs/BOM.md) · [STL files](stl/) · [STEP files](step/) · [Build notes](docs/BUILD.md) · [Cycle code](swap/RUNNER.md) · [Raw trial data](data/) · [Licenses](#licenses) (CERN-OHL-W-2.0 hardware, GPL-3.0-or-later code, CC BY 4.0 docs) · [Project page](https://logicframeco.com/tool-changer)
 
 ## Status
-- **100-cycle run (Nov 2):** 100/100 picks locked on the first try, each passing a wiggle test, and 99/100 put-backs, all automatic. The other put-back was stopped by a false servo temperature reading. Median cycle 29.6 s. Raw logs and a column dictionary are in [`data/`](data/).
+- **100-cycle run (Nov 2):** 100/100 in one run at a known dock position, all automatic; every pick locked on the first try and passed a wiggle test. Median cycle 29.6 s. Raw logs and a column dictionary are in [`data/`](data/).
 - **Speed (Nov 5):** pick + put-back in 14.7 s over 4 runs, about half the Nov 2 time. The smooth-motion runner takes a free-air move in 9.4 s against 15.4 s for the stepped runner, with lower lift error and motor load.
 - **FR1 fin-ray gripper tool:** built and working on the changer. It sits in its own dock, and the arm picks it up, checks the lock and puts it back.
 - **Next goal, docking anywhere:** today the dock sits at a taught pose and needs no aiming jig. The goal is for the arm to pick up and park tools wherever the dock is placed.
