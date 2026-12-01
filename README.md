@@ -69,6 +69,7 @@ Each part, with its exact listing where we have one, is in [docs/BOM.md](docs/BO
 
 ## Build
 - Print the master and dock parts in section A of the BOM from `stl/` (`master_v4`, `dock_v5`) and the FR1 tool parts in section D from `stl/tool_fr1`; the BOM lists material and grams per part. `stl/tool_gt1` is the earlier gripper, kept for reference. Every printed part also has a STEP file in `step/`.
+- The printable parts are also on Printables: https://www.printables.com/model/1936793-so-101-tool-changer-twist-lock-master-dock-and-fr1. The licence for this repo is CERN-OHL-W-2.0; Printables has no CERN-OHL-W option, so the copy there is listed as CERN-OHL-S.
 - Assemble with the hardware in the BOM: dowels (pressed into the ring's V slots at a print pause, CA-glued into the tool plate), ball plungers with springs, heat-set inserts, M3 screws, and one N52 6 x 3 magnet in the tool neck (the dock-floor pocket is optional and empty in the tested build).
 - The dock retrofit kit (R1) prints with no cutting; the R2 head is a design option (not printed or fit-tested yet) and needs one jigsaw cut. See `docs/diagrams/dock_v5_retrofit.png`.
 - Design notes, lock-torque numbers and test results: `docs/DESIGN_v4.md`; bench procedure: `docs/RUNBOOK.html`.
