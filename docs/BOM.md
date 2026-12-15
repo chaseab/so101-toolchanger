@@ -64,7 +64,7 @@ The SO-101 arm itself is TheRobotStudio's design: https://github.com/TheRobotStu
 - 2 mm hex key or driver (M3 button-head and countersunk screws) and 2.5 mm hex key (the 2 M3 x 40 socket-head screws).
 - Soldering iron to set the 15 heat-set inserts.
 - A printer that prints PLA and TPU (ours: a Bambu Lab P1S). The TPU parts are the two small cage pads here and the FR1 fin rays in section D.
-- Tape measure (the dock sits 310 mm from the pan axis) and scissors or a knife to cut the tape discs and strips.
+- Tape measure (the dock sits 264 mm from the pan axis) and scissors or a knife to cut the tape discs and strips.
 
 ## B. Per extra tool
 

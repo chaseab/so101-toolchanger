@@ -1,6 +1,6 @@
 # SO-101 tool changer
 
-A passive, 3D printed tool changer for the SO-101 robot arm: a master on the wrist, a coupler on each tool and a dock on the bench, held together by a twist-lock with a few dowels, balls, springs and one magnet. The control code drives the arm through LeRobot.
+A passive, 3D printed tool changer for the SO-101 robot arm: a master on the wrist, a coupler on each tool and a dock on the bench, held together by a twist-lock with a few dowels, balls, springs and one magnet. The control code talks to the arm's servos directly and uses your LeRobot follower calibration.
 
 ![Scripted pick, wiggle check and put-back at the dock, 6x speed](docs/media/auto_dock_cycle_6x.gif)
 
@@ -13,9 +13,9 @@ If this is useful to you, a star helps other SO-101 builders find it.
 Links: [BOM](docs/BOM.md) · [STL files](stl/) · [STEP files](step/) · [Build notes](docs/BUILD.md) · [Cycle code](swap/RUNNER.md) · [Raw trial data](data/) · [Licenses](#licenses) (CERN-OHL-W-2.0 hardware, GPL-3.0-or-later code, CC BY 4.0 docs) · [Project page](https://logicframeco.com/tool-changer)
 
 ## Status
-- **100-cycle run (Nov 2):** 100/100 in one run at a known dock position, all automatic; every pick locked on the first try and passed a wiggle test. Median cycle 29.6 s. Raw logs and a column dictionary are in [`data/`](data/).
-- **Speed (Nov 5):** pick + put-back in 14.7 s over 4 runs, about half the Nov 2 time. The smooth-motion runner takes a free-air move in 9.4 s against 15.4 s for the stepped runner, with lower lift error and motor load.
-- **FR1 fin-ray gripper tool:** built and working on the changer. It sits in its own dock, and the arm picks it up, checks the lock and puts it back.
+- **100-cycle run (Nov 2):** 100/100 in one run at a known dock position; every pick locked on the first try and passed a wiggle test. Median cycle 29.6 s. Raw logs and a column dictionary are in [`data/`](data/).
+- **Speed (Nov 5):** pick + put-back in 14.7 to 15.0 s over 4 runs, about half the Nov 2 time. The smooth-motion runner takes a free-air move in 9.4 s against 15.4 s for the stepped runner, with lower lift error and motor load.
+- **FR1 fin-ray gripper tool:** built and working on the changer. It sits in the dock, and the arm picks it up, checks the lock and puts it back.
 - **Next goal, docking anywhere:** today the dock sits at a taught pose and needs no aiming jig. The goal is for the arm to pick up and park tools wherever the dock is placed.
 - **Off-angle seating:** on Nov 7 the master seated and locked with the gripper blade 30 deg off the tool rotor; the lead-in turned the rotor into place.
 

@@ -117,7 +117,7 @@ Each extra tool needs one more coupler: plate, rotor, shaft, 3 dowels, 4 inserts
 ![Dock v5 retrofit](diagrams/dock_v5_retrofit.png)
 
 1. 4 inserts (#41) into the dock frame (#40). Set the dock post's (#39) foot into the frame (it sits on the table, not on the frame) and clamp it with the front and back bars (#42, #43), 2x M3 x 10 countersunk (#44) each.
-2. **Place it.** The seated coupling face should be about **310 mm from the arm's pan axis**, facing the arm. No aiming jig is needed: re-teach the P11 paths for wherever you place the dock (section 8). An optional T-gauge template is in BOM section C; the tested build didn't use it.
+2. **Place it.** The seated coupling face should be about **264 mm from the arm's pan axis**, facing the arm. No aiming jig is needed: re-teach the P11 paths for wherever you place the dock (section 8). An optional T-gauge template is in BOM section C; the tested build didn't use it.
 3. Fix the frame to the table: C-clamp it to the table edge (as used for the Nov 2 run; 1-2 clamps, count to confirm). Optional alternatives: double-sided (VHB or carpet) tape, or 4 wood screws (M4 or No. 6, not M3) through the countersunk corner holes (BOM row `tc-dock-table-fix`).
 4. **R1 kit.** Stick the 2 stop pads (#45) to the dock wall with the tape discs (#46), and the 2 cradle columns (#47) to the dock foot with the tape strips (#48).
 5. The dock post has a pocket for an optional second magnet in the floor; the tested build leaves it empty.
