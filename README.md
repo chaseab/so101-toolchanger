@@ -1,6 +1,6 @@
 # SO-101 tool changer
 
-A passive, 3D printed tool changer for the SO-101 robot arm: a master on the wrist, a coupler on each tool and a dock on the bench, held together by a twist-lock with a few dowels, balls, springs and one magnet. The control code talks to the arm's servos directly and uses your LeRobot follower calibration.
+A passive, 3D printed tool changer for the SO-101 robot arm: a master on the wrist, a coupler on each tool and a dock on the bench, held together by a twist-lock with a few dowels, balls and springs. The control code talks to the arm's servos directly and uses your LeRobot follower calibration.
 
 ![Scripted pick, wiggle check and put-back at the dock, 6x speed](docs/media/auto_dock_cycle_6x.gif)
 
@@ -29,7 +29,7 @@ Exploded view of the master (arm side), the tool coupler and the dock, with ever
 ([SVG version](docs/diagrams/changer_exploded.svg))
 
 ## How the twist-lock works
-The master on the wrist locks onto the tool coupler with three pins in three steel V-seats (a kinematic coupling). The arm approaches with the wrist rolled 45 deg, the pins pass through three windows, then a 45 deg wrist roll drives each pin up a ramp (spring plungers with steel balls push the tool plate back), over a crest and into the V. There is one small magnet in the tool neck; the dock has a matching pocket for an optional second one, left empty in the current build. Release is the same motion in reverse.
+The master on the wrist locks onto the tool coupler with three pins in three steel V-seats (a kinematic coupling). The arm approaches with the wrist rolled 45 deg, the pins pass through three windows, then a 45 deg wrist roll drives each pin up a ramp (spring plungers with steel balls push the tool plate back), over a crest and into the V. Optional: two N52 magnets, 6 x 3 mm, one in the tool's neck and one in the dock floor, turned so they pull together. They're meant to keep a parked tool from sliding when the arm leaves. They play no part in the lock. Our tested dock has none, and we haven't tested the pair. Release is the same motion in reverse.
 
 ![Twist-lock sequence: approach, engage, twist and lock, release](docs/diagrams/twist_lock_sequence.png)
 
@@ -55,7 +55,7 @@ Bought parts for one build:
 | Part | Qty | Used for |
 |---|---|---|
 | Steel dowel pin 3 x 12 mm | 9 | arm-side V-seats (6), tool plate pins (3) |
-| N52 magnet 6 x 3 mm | 1 (+1 optional) | tool neck (dock-floor pocket optional, empty in the tested build) |
+| N52 magnet 6 x 3 mm | 0 (2 optional) | optional, see above |
 | Chrome steel ball 5/32 in | 3 | plunger tips |
 | Compression spring 5 x 0.7 x 10 mm | 3 | plungers |
 | M3 x 10 countersunk screw | 8 | coupling plate (4), dock clamp bars (4) |
@@ -72,7 +72,7 @@ Each part, with its exact listing where we have one, is in [docs/BOM.md](docs/BO
 - The printable parts are also on Printables: https://www.printables.com/model/1936793-so-101-tool-changer-twist-lock-master-dock-and-fr1. The licence for this repo is CERN-OHL-W-2.0; Printables has no CERN-OHL-W option, so the copy there is listed as CERN-OHL-S.
 - Also on MakerWorld: https://makerworld.com/en/models/3720889-so-101-tool-changer-with-dock-and-fin-ray-gripper (listed there as CC BY-SA; this repo's licence is CERN-OHL-W-2.0).
 - Also on Thingiverse: https://www.thingiverse.com/thing:7443865 (listed there as CERN-OHL-W; same as this repo's licence).
-- Assemble with the hardware in the BOM: dowels (pressed into the ring's V slots at a print pause, CA-glued into the tool plate), ball plungers with springs, heat-set inserts, M3 screws, and one N52 6 x 3 magnet in the tool neck (the dock-floor pocket is optional and empty in the tested build).
+- Assemble with the hardware in the BOM: dowels (pressed into the ring's V slots at a print pause, CA-glued into the tool plate), ball plungers with springs, heat-set inserts and M3 screws.
 - The dock retrofit kit (R1) prints with no cutting; the R2 head is a design option (not printed or fit-tested yet) and needs one jigsaw cut. See `docs/diagrams/dock_v5_retrofit.png`.
 - Design notes, lock-torque numbers and test results: `docs/DESIGN_v4.md`; bench procedure: `docs/RUNBOOK.html`.
 

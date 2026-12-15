@@ -142,7 +142,7 @@ z
    </g>
    <g id="text_10">
     <text style="fill: #6b7480; font: 9.2px 'Arial', 'DejaVu Sans'" transform="translate(446.4 726.585188)">At the dock the master rolls back 45 deg, the pins line up with the windows again and the</text>
-    <text style="fill: #6b7480; font: 9.2px 'Arial', 'DejaVu Sans'" transform="translate(446.4 736.423725)">arm backs away. The magnet holds the tool.</text>
+    <text style="fill: #6b7480; font: 9.2px 'Arial', 'DejaVu Sans'" transform="translate(446.4 736.423725)">arm backs away. The tool stays in the dock.</text>
    </g>
    <g id="patch_9">
     <path d="M 728.64 468.48 
@@ -160,7 +160,7 @@ z
 " clip-path="url(#p277eda5727)" style="fill: #cfd6de; stroke: #1d232b; stroke-width: 0.9; stroke-linejoin: miter"/>
    </g>
    <g id="text_11">
-    <text style="fill: #6b7480; font: 8.6px 'Arial', 'DejaVu Sans'; text-anchor: start" x="19.2" y="774.06525" transform="rotate(-0 19.2 774.06525)">Ring and skirt drawn see-through. Dowel 3 x 12, ball 5/32 in, spring 5 x 0.7 x 10, N52 magnet 6 x 3 as in the exploded diagram. Concept render from the current CAD. Lock torque and clearances: docs/DESIGN_v4.md.</text>
+    <text style="fill: #6b7480; font: 8.6px 'Arial', 'DejaVu Sans'; text-anchor: start" x="19.2" y="774.06525" transform="rotate(-0 19.2 774.06525)">Ring and skirt drawn see-through. Dowel 3 x 12, ball 5/32 in, spring 5 x 0.7 x 10 as in the exploded diagram. Concept render from the current CAD. Lock torque and clearances: docs/DESIGN_v4.md.</text>
    </g>
    <g id="text_12">
     <text style="fill: #6b7480; font: 6.8px 'Arial', 'DejaVu Sans'; text-anchor: start" x="301.44" y="90.390188" transform="rotate(-0 301.44 90.390188)">one pin on the ring track (unrolled)</text>
@@ -314,15 +314,15 @@ z
 " clip-path="url(#p277eda5727)" style="fill: #e8791a"/>
    </g>
    <g id="patch_17">
-    <path d="M 764.28 451.227429 
-C 766.298574 451.227429 768.234745 452.029417 769.662093 453.456764 
-C 771.08944 454.884112 771.891429 456.820283 771.891429 458.838857 
-C 771.891429 460.857432 771.08944 462.793602 769.662093 464.22095 
-C 768.234745 465.648298 766.298574 466.450286 764.28 466.450286 
-C 762.261426 466.450286 760.325255 465.648298 758.897907 464.22095 
-C 757.47056 462.793602 756.668571 460.857432 756.668571 458.838857 
-C 756.668571 456.820283 757.47056 454.884112 758.897907 453.456764 
-C 760.325255 452.029417 762.261426 451.227429 764.28 451.227429 
+    <path d="M 728.640000 458.331429 
+C 730.658574 458.331429 732.594745 459.133417 734.022093 460.560764 
+C 735.449440 461.988112 736.251429 463.924283 736.251429 465.942857 
+C 736.251429 467.961432 735.449440 469.897602 734.022093 471.324950 
+C 732.594745 472.752298 730.658574 473.554286 728.640000 473.554286 
+C 726.621426 473.554286 724.685255 472.752298 723.257907 471.324950 
+C 721.830560 469.897602 721.028571 467.961432 721.028571 465.942857 
+C 721.028571 463.924283 721.830560 461.988112 723.257907 460.560764 
+C 724.685255 459.133417 726.621426 458.331429 728.640000 458.331429 
 z
 " clip-path="url(#p277eda5727)" style="fill: #e8791a; stroke: #1d232b; stroke-width: 0.9; stroke-linejoin: miter"/>
    </g>
@@ -430,12 +430,12 @@ z
     <text style="fill: #1d232b; font: 8.8px 'Arial', 'DejaVu Sans'; text-anchor: middle" x="336" y="344.048" transform="rotate(-0 336 344.048)">tool pin: steel dowel 3 x 12</text>
    </g>
    <g id="patch_22">
-    <path d="M 136.193288 515.472386 
-Q 59.938494 586.120878 134.22454 654.945736 
+    <path d="M 134.22454 654.945736 
+Q 59.938494 586.120878 136.193288 515.472386 
 " clip-path="url(#p277eda5727)" style="fill: none; stroke: #e8791a; stroke-width: 2.4; stroke-linecap: round"/>
-    <path d="M 131.074603 646.574481 
-L 134.22454 654.945736 
-L 125.637575 652.442933 
+    <path d="M 136.193288 515.472386 
+L 127.606315 517.975165 
+L 133.043328 523.843631 
 z
 " clip-path="url(#p277eda5727)" style="fill: #e8791a; stroke: #e8791a; stroke-width: 2.4; stroke-linecap: round"/>
    </g>

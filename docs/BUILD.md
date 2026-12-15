@@ -7,7 +7,7 @@ How to print and put together one tool changer: the master on the arm, one tool 
 ## 1. What you need
 
 - **Printed parts:** BOM section A (master, tool coupler, dock, R1 dock kit) and section D (FR1 tool). About 645 g of PLA for section A plus ~92 g of PLA and ~20 g of TPU for FR1 (plus 1.2 g of TPU pads in section A).
-- **Bought parts:** 9 steel dowels 3 x 12, 3 steel balls 5/32 in, 3 springs 5 x 0.7 x 10, 15 M3 heat-set inserts (about 5.7 mm long, into 4.0 mm holes), 1 N52 magnet 6 x 3, M3 screws (table below), 1-2 C-clamps (to fix the dock frame to the table edge), double-sided tape, PTFE grease, CA gel.
+- **Bought parts:** 9 steel dowels 3 x 12, 3 steel balls 5/32 in, 3 springs 5 x 0.7 x 10, 15 M3 heat-set inserts (about 5.7 mm long, into 4.0 mm holes), M3 screws (table below), 1-2 C-clamps (to fix the dock frame to the table edge), double-sided tape, PTFE grease, CA gel. Optional: two N52 magnets, 6 x 3 mm, one in the tool's neck and one in the dock floor, turned so they pull together. They're meant to keep a parked tool from sliding when the arm leaves. They play no part in the lock. Our tested dock has none, and we haven't tested the pair.
 - **Tools:** 2 mm and 2.5 mm hex keys, a soldering iron for the inserts (a printed stand keeps the iron straight), flush cutters, a printer that also prints TPU.
 - **An SO-101 follower arm.** The master replaces the stock gripper body; the gripper servo moves into the master's cage.
 
@@ -104,13 +104,13 @@ FR1 is panel C of the exploded drawing at the top of this page (parts #23-#38).
 
 1. **Coupling plate.** CA the 3 steel dowels (#28) into the plate (#27).
 2. **Inserts.** 4 inserts (#25) into the neck of the body (#23).
-3. **Magnet.** Press the N52 6 x 3 magnet (#26) into the pocket in the neck underside; the pocket is open on one side on FR1. (to confirm: whether the magnet is also glued.)
+3. **Magnet (#26).** Optional: two N52 magnets, 6 x 3 mm, one in the tool's neck and one in the dock floor, turned so they pull together. They're meant to keep a parked tool from sliding when the arm leaves. They play no part in the lock. Our tested dock has none, and we haven't tested the pair. Let the two magnets snap together and mark the two faces that touch. Both marked faces have to point out of their pockets. Press the first magnet into the pocket in the neck underside, in through its open side, and add a drop of CA gel. Press the second one into the round pocket in the floor of the dock's tool slot, and glue it the same way.
 4. **Drive.** Rotor (#30) and shaft (#31) into the body; shaft screw M3 x 8 with a washer (#32). The rotor floats on purpose (about 1 mm); don't clamp it.
 5. **Jaws.** Pinion (#33) in its pocket, both jaws (#34) on the racks (the second jaw is the first one turned 180°), cover (#24) on with 4x M3 x 8 (#38; they self-tap).
 6. **Fin rays.** Push each fin ray's (#35) root block up into its jaw's shoe, put the M3 x 25 (#36) across the cheeks through the TPU into the nut (#37) in the hex trap, and tighten until snug only.
 7. **Plate on.** Coupling plate (#27) onto the neck with 4x M3 x 10 countersunk (#29).
 
-Each extra tool needs one more coupler: plate, rotor, shaft, 3 dowels, 4 inserts, 4 M3 x 10 countersunk and a magnet (BOM section B).
+Each extra tool needs one more coupler: plate, rotor, shaft, 3 dowels, 4 inserts and 4 M3 x 10 countersunk (BOM section B). The magnet is optional.
 
 ## 7. Dock
 
@@ -120,7 +120,7 @@ Each extra tool needs one more coupler: plate, rotor, shaft, 3 dowels, 4 inserts
 2. **Place it.** The seated coupling face should be about **264 mm from the arm's pan axis**, facing the arm. No aiming jig is needed: re-teach the P11 paths for wherever you place the dock (section 8). An optional T-gauge template is in BOM section C; the tested build didn't use it.
 3. Fix the frame to the table: C-clamp it to the table edge (as used for the Nov 2 run; 1-2 clamps, count to confirm). Optional alternatives: double-sided (VHB or carpet) tape, or 4 wood screws (M4 or No. 6, not M3) through the countersunk corner holes (BOM row `tc-dock-table-fix`).
 4. **R1 kit.** Stick the 2 stop pads (#45) to the dock wall with the tape discs (#46), and the 2 cradle columns (#47) to the dock foot with the tape strips (#48).
-5. The dock post has a pocket for an optional second magnet in the floor; the tested build leaves it empty.
+5. The dock post has a pocket for an optional magnet in the floor; the tested build leaves it empty.
 
 ## 8. Run it
 

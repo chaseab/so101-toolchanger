@@ -194,6 +194,8 @@ How far the dock may move after teaching, one axis at a time. Bands are "held" u
 ## 6. Sensing section: dock-side alignment hall array (proposal, 2026-10-29, pm-eng; design note only, no CAD edited)
 Goal: a continuous alignment signal (coupler x/y/z offset in the last ~24 mm of approach) for a learned docking policy, with no wires or
 electronics on the arm. Full numbers and the buy list: (internal note, not included).
+
+Note: the magnets are optional. Our tested dock has none, and we haven't tested the pair.
 - **Current magnets (as built in `cad/build_changer_v4.py`):** one N52 6x3 pair per dock: tool magnet flush in the neck underside, dock
   magnet 1 mm deep in the 8 mm floor land at `MAG_XY = (4.0, 0)`, opposite poles. **There is no steel washer** (R3 removed it; the B3/B4
   rows in section 3 are history). The master (arm side) carries no magnet.
