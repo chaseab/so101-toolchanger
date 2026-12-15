@@ -17,9 +17,8 @@ s = 0 / 21 mm per jaw = 0 / 120.3 deg), in a re-styled housing, with two TPU 95A
     "v3" in finray_geom.DESIGN = 0.8 ribs at -55 deg, the FE-validated fan used by FR1 v1/v2; kept in fr1_v1/, fr1_v2/.)
 TPU attachment, no glue: the root block pushes up into the shoe pocket (3 walls + 2 cheeks, open toward the other jaw),
   one M3x25 button head across the cheeks THROUGH the TPU (3.4 hole) into an M3 nut in a hex trap.  Snug only.
-Grip: FORCE-limited (critic r1): run FR1 sessions with tool_session.apply_session_limits(bus, 0.05) -> <= 2.5 N per jaw, so a
-  full-close command can't crush the fin rays (v3-ladder beam sim, load square to the front flank: ~1.0 N/mm on a
-  13 mm Jenga stub -> cap at ~2.4 mm; v2 fan plateaued ~1.4 N; finray2/study6.py).  Closed stop: the fin rays preload each other
+Grip: FORCE-limited (critic r1): design hold 0.05 N.m -> <= 2.5 N per jaw; too low to move the jaws, so close at 0.132 and switch off at the stall (docs/BUILD.md section 8).
+  Beam sim (v3 ladder, load square to the front flank): ~1.0 N/mm on a 13 mm Jenga stub -> about 2.4 mm at the 0.05 hold; v2 fan plateaued ~1.4 N; finray2/study6.py.  Closed stop: the fin rays preload each other
   2 mm (thin wires get >= 1.75 mm of squeeze per finger).  Open stop: 40 mm between the flanks.
 """
 import json

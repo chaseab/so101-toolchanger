@@ -124,7 +124,7 @@ Each extra tool needs one more coupler: plate, rotor, shaft, 3 dowels, 4 inserts
 
 ## 8. Run it
 
-Set up and run the cycle code with [swap/RUNNER.md](../swap/RUNNER.md). The P11 paths are taught for one dock pose on one bench, so re-teach them for yours. With FR1, run sessions with the gripper torque limited (`tool_session.apply_session_limits(bus, 0.05)`) so a full close can't crush the fin rays.
+Set up and run the cycle code with [swap/RUNNER.md](../swap/RUNNER.md). The P11 paths are taught for one dock pose on one bench, so re-teach them for yours. With FR1, limit the gripper motor for the whole session: `tool_session.apply_session_limits(bus, 0.132)`. That was the lowest setting that closed the jaws on my arm. It can squeeze harder than the fins were designed for, so stop closing and turn the gripper motor off as soon as the jaws stop moving. They stay where they are.
 
 Design notes and the lock numbers: [DESIGN_v4.md](DESIGN_v4.md). Bench procedure: [RUNBOOK.html](RUNBOOK.html).
 
