@@ -22,7 +22,7 @@ All parts were printed on a Bambu P1S, 0.4 mm nozzle, textured PEI plate.
 | Infill | 40 % gyroid | 100 % | 20 % gyroid |
 | Top / bottom layers | 5 / 4 | 4 / 4 | 5 / 4 |
 | Nozzle / bed | 220 / 55 °C | 225 / 35 °C | 220 / 55 °C |
-| Supports | none, except the FR1 plate (tree, build plate only) | none | none |
+| Supports | none, except the gripper body, jaws, coupling plate, floating rotor and drive shaft (tree, build plate only) | none | none |
 
 The STLs are saved in the assembled position, not lying on the bed. Orient them like this ("as saved" = the file's +Z up; "flip" = turn upside down, 180° about X):
 
