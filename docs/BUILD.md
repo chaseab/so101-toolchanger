@@ -90,25 +90,26 @@ The order below comes from the CAD notes (to confirm against the built arm).
 ![Twist-lock sequence](diagrams/twist_lock_sequence.png)
 
 1. **Ring.** The 6 dowels (#18) went in at the print pause. If you printed without the pause, glue them into the V grooves with CA gel, fully seated.
-2. **Plungers.** CA one steel ball (#17) into the cup of each printed plunger (#16). Drop a plunger into each of the ring's 3 pockets, ball end first through the narrow guide, then a spring (#15) on top of its head; the cage floor (step 6) closes the pocket over the spring.
+2. **Plungers.** CA one steel ball (#17) into the cup of each printed plunger (#16). Drop a plunger into each of the ring's 3 pockets, ball end first through the narrow guide, then a spring (#15) on top of its head; the cage floor (step 7) closes the pocket over the spring.
 3. **Hub.** Take the stock gripper parts off the wrist-roll horn. Screw the hub (#3) onto the horn with 4x M3 x 6 from below, through the deep wells; this is done on the bench before the servo goes in, because the servo covers the wells.
 4. **Servo into the cage.** Seat the gripper servo (#7) in the cage (#12) with the TPU back pad (#6) at the near end. Put the TPU shim (#9) over the far end, then the strap (#8), and screw the strap down with 2x M3 x 8 into the cage-boss inserts. Plug the servo cable in; the hub has a plug well beside it.
 5. **Blade carrier.** Screw the carrier (#21) onto the gripper servo horn with 4x M3 x 5.
-6. **Ring to cage.** Hold the plungers in and screw the cage floor to the ring with 3x M3 x 8 into the ring's inserts. Glue the lead-in skirt (#20) on with CA gel. (to confirm: which printed skirt is on the arm.)
-7. **Cage to hub.** 2x M3 x 40 up through the cage ears into the hub inserts.
+6. **Cage to hub.** 2x M3 x 40 up through the cage ears into the hub inserts. Do this before the ring goes on, because the ring blocks the way for these two screws.
+7. **Ring to cage.** Hold the ring, with its plungers and springs in place, up against the cage floor. Put 3x M3 x 8 in from above, outside the cage walls, into the ring's inserts. Turn the wrist so you can reach each one. Glue the lead-in skirt (#20) on with CA gel. (to confirm: which printed skirt is on the arm.)
 8. Put a light coat of PTFE grease on the ramps and V-seats.
 
 ## 6. Tool (FR1)
 
 FR1 is panel C of the exploded drawing at the top of this page (parts #23-#38).
 
-1. **Coupling plate.** CA the 3 steel dowels (#28) into the plate (#27).
-2. **Inserts.** 4 inserts (#25) into the neck of the body (#23).
-3. **Magnet (#26).** Optional: two N52 magnets, 6 x 3 mm, one in the tool's neck and one in the dock floor, turned so they pull together. They're meant to keep a parked tool from sliding when the arm leaves. They play no part in the lock. Our tested dock has none, and we haven't tested the pair. Let the two magnets snap together and mark the two faces that touch. Both marked faces have to point out of their pockets. Press the first magnet into the pocket in the neck underside, in through its open side, and add a drop of CA gel. Press the second one into the round pocket in the floor of the dock's tool slot, and glue it the same way.
-4. **Drive.** Rotor (#30) and shaft (#31) into the body; shaft screw M3 x 8 with a washer (#32). The rotor floats on purpose (about 1 mm); don't clamp it.
-5. **Jaws.** Pinion (#33) in its pocket, both jaws (#34) on the racks (the second jaw is the first one turned 180°), cover (#24) on with 4x M3 x 8 (#38; they self-tap).
-6. **Fin rays.** Push each fin ray's (#35) root block up into its jaw's shoe, put the M3 x 25 (#36) across the cheeks through the TPU into the nut (#37) in the hex trap, and tighten until snug only.
-7. **Plate on.** Coupling plate (#27) onto the neck with 4x M3 x 10 countersunk (#29).
+1. **Inserts.** 4 inserts (#25) into the neck of the body (#23).
+2. **Magnet (#26).** Optional: two N52 magnets, 6 x 3 mm, one in the tool's neck and one in the dock floor, turned so they pull together. They're meant to keep a parked tool from sliding when the arm leaves. They play no part in the lock. Our tested dock has none, and we haven't tested the pair. Let the two magnets snap together and mark the two faces that touch. Both marked faces have to point out of their pockets. Press the first magnet into the pocket in the neck underside, in through its open side, and add a drop of CA gel. Press the second one into the round pocket in the floor of the dock's tool slot, and glue it the same way.
+3. **Shaft and jaws.** Put the shaft (#31) into the neck from the top, then both jaws (#34) onto their racks, fully open (the second jaw is the first one turned 180°).
+4. **Pinion.** Put the pinion (#33) onto the shaft, in its pocket, then the shaft screw from below: M3 x 8 with a washer (#32). Hold the pinion while you tighten it, snug.
+5. **Cover.** Move the jaws in until the shoes are 8 to 12 mm apart, then put the cover (#24) on with 4x M3 x 8 (#38; they self-tap).
+6. **Rotor and coupling plate.** Put the rotor (#30) on top of the shaft, then the coupling plate (#27) onto the neck with 4x M3 x 10 countersunk (#29). Don't clamp the rotor, it floats on purpose (about 1 mm).
+7. **Steel pins.** CA the 3 steel dowels (#28) into the plate (#27). Only now, because one screw sits under a pin.
+8. **Fin rays.** Open the jaws. Push each fin ray's (#35) root block up into its jaw's shoe, put the M3 x 25 (#36) across the cheeks through the TPU into the nut (#37) in the hex trap, and tighten until snug only.
 
 Each extra tool needs one more coupler: plate, rotor, shaft, 3 dowels, 4 inserts and 4 M3 x 10 countersunk (BOM section B). The magnet is optional.
 
