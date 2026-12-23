@@ -107,7 +107,7 @@ FR1 is panel C of the exploded drawing at the top of this page (parts #23-#38).
 3. **Shaft and jaws.** Put the shaft (#31) into the neck from the top, then both jaws (#34) onto their racks, fully open (the second jaw is the first one turned 180°).
 4. **Pinion.** Put the pinion (#33) onto the shaft, in its pocket, then the shaft screw from below: M3 x 8 with a washer (#32). Hold the pinion while you tighten it, snug.
 5. **Cover.** Move the jaws in until the shoes are 8 to 12 mm apart, then put the cover (#24) on with 4x M3 x 8 (#38; they self-tap).
-6. **Rotor and coupling plate.** Put the rotor (#30) on top of the shaft, then the coupling plate (#27) onto the neck with 4x M3 x 10 countersunk (#29). Don't clamp the rotor, it floats on purpose (about 1 mm).
+6. **Rotor and coupling plate.** Put the rotor (#30) on top of the shaft, then the coupling plate (#27) onto the neck with 4x M3 x 10 countersunk (#29). Don't clamp the rotor, it floats on purpose (about 1 mm). The plate fits four ways, but only one is right. Hold the tool with the plate on top and the round pocket in the neck facing you. One dowel hole has to sit just left of the pocket's middle, about 3.6 mm. If it sits to the right, or clearly further to the left, the plate is turned wrong. Check this before you glue the dowels in. Turn the rotor by hand from stop to stop. It has to move freely.
 7. **Steel pins.** CA the 3 steel dowels (#28) into the plate (#27). Only now, because one screw sits under a pin.
 8. **Fin rays.** Open the jaws. Push each fin ray's (#35) root block up into its jaw's shoe, put the M3 x 25 (#36) across the cheeks through the TPU into the nut (#37) in the hex trap, and tighten until snug only.
 
@@ -125,7 +125,7 @@ Each extra tool needs one more coupler: plate, rotor, shaft, 3 dowels, 4 inserts
 
 ## 8. Run it
 
-Set up and run the cycle code with [swap/RUNNER.md](../swap/RUNNER.md). The P11 paths are taught for one dock pose on one bench, so re-teach them for yours. With FR1, limit the gripper motor for the whole session: `tool_session.apply_session_limits(bus, 0.132)`. That was the lowest setting that closed the jaws on my arm. It can squeeze harder than the fins were designed for, so stop closing and turn the gripper motor off as soon as the jaws stop moving. They stay where they are.
+Set up and run the cycle code with [swap/RUNNER.md](../swap/RUNNER.md). The P11 paths are taught for one dock pose on one bench, so re-teach them for yours. These scripts in `swap/` set the gripper motor limit (0.132 N.m) themselves: `nudge_web.py` (which `cycle.py` and `programs.py` use), `run_swap.py`, `seat.py`, `tc_teleop.py` and `jog.py` (for moves with `grip`). The other scripts don't set it. If you use one of them, set the limit yourself first. If you use your own LeRobot code, call `tool_session.apply_session_limits(bus, 0.132)` after every connect and every tool swap, before you close the jaws. 0.132 N.m was the lowest setting that closed the jaws on my arm. It can squeeze harder than the fins were designed for, so stop closing and turn the gripper motor off as soon as the jaws stop moving. They stay where they are.
 
 Design notes and the lock numbers: [DESIGN_v4.md](DESIGN_v4.md). Bench procedure: [RUNBOOK.html](RUNBOOK.html).
 

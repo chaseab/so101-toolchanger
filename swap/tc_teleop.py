@@ -1,9 +1,12 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Teleop the follower WITH the tool changer on (leader COM7 -> follower COM8), for hand-flown dock tries.
 
+This script doesn't start without robust_teleop.py, which isn't in this repo.
+
 Same as teleop.bat (robust_teleop.py retries) plus changer limits, applied right after lerobot's configure():
-  - gripper (= blade) RAM Torque_Limit capped at 0.25 N.m via grip_cap (lerobot writes 1.47 N.m; at that the blade
-    can twist a locked tool in the unlock direction, see HANDOFF 10/05 redteam);
+  - gripper (= blade) RAM Torque_Limit capped at 0.132 N.m via grip_cap (lerobot writes 1.47 N.m; at that the blade
+    can twist a locked tool in the unlock direction, see HANDOFF 10/05 redteam).  At this limit the lock blade is
+    untested.  For a swap, use seat.py;
   - body joints 1-4 RAM Torque_Limit BODY_LIMIT (softer push into the dock); wrist_roll left at full for the lock twist;
   - max_relative_target per step so the start-up snap to the leader and any leader jerk are rate-limited.
 Prints pos/load/temp once a second and warns on load > 70 % or temp >= 55 C; CSV in swap/logs/.
@@ -20,14 +23,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ARM = HERE.parents[1]
 sys.path.append(str(ARM))           # append, not insert: gripper/tools/tree.py once shadowed the `tree` package
-import importlib.util  # noqa: E402
-
+import grip_cap  # noqa: E402  (next to this file)
 import robust_teleop  # noqa: E402,F401  (patches the bus retries on import)
 from lerobot.robots.so_follower.so_follower import SOFollower  # noqa: E402
-
-_spec = importlib.util.spec_from_file_location("grip_cap", ARM / "gripper" / "tools" / "grip_cap.py")
-grip_cap = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(grip_cap)
 
 BODY = ("shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex")
 BODY_LIMIT = 800                    # 0..1000 raw (80 %)
@@ -45,12 +43,12 @@ _state = {"t": 0.0, "w": None, "peak": {}, "tt": 0.0, "tw": None}
 
 def configure(self) -> None:
     _orig_configure(self)
-    raw = grip_cap.apply_grip_cap(self.bus, grip_cap.CHANGER_MAX_NM)
+    raw = grip_cap.apply_grip_cap(self.bus, grip_cap.TOOL_SESSION_NM)
     for m in BODY:
         self.bus.write("Torque_Limit", m, BODY_LIMIT, normalize=False)
     for m in self.bus.motors:         # jog.py leaves a slow Goal_Velocity in RAM; lerobot never resets it (0 = max)
         self.bus.write("Goal_Velocity", m, 0, normalize=False)
-    print(f"[tc] gripper cap raw {raw} ({grip_cap.CHANGER_MAX_NM} N.m), body Torque_Limit {BODY_LIMIT}, "
+    print(f"[tc] gripper cap raw {raw} ({grip_cap.TOOL_SESSION_NM} N.m), body Torque_Limit {BODY_LIMIT}, "
           f"max_relative_target {self.config.max_relative_target}")
 
 

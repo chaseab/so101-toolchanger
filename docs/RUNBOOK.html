@@ -175,7 +175,8 @@ set PY=python  (the venv with lerobot installed)
 <details>
 <summary>Limits and watchdogs</summary>
 <ul>
-<li>Gripper Torque_Limit 85 (0.25 N·m) for the whole session, read back every 2 s; roll 25 % free, 55 % insert, 85 % only for the twist.</li>
+<li>Gripper Torque_Limit 45 (0.132 N·m), 85 (0.25 N·m) only during a swap or the twist check, read back every 2 s; roll 25 % free, 55 % insert, 85 % only for the twist.</li>
+<li>If a script was killed during a swap, the gripper motor keeps 0.25 N.m until the next script sets it. After the power was off, it's back at its stored maximum until a script sets the limit.</li>
 <li>Command limiter: body 25°/s and 100°/s², roll 90°/s. When the routine asks for more, it waits until the command catches up, so paths and holds keep their shape.</li>
 <li>Jump guard: a commanded step over 6° per tick (roll 10°) is treated as a bug and refused.</li>
 <li>Tracking |ref − q| over 3° + that joint's measured friction band, for 3 ticks while engaged → hold. sweep's 12° following-error rule everywhere; outside contact a watchdog trip also holds (you choose PARK).</li>

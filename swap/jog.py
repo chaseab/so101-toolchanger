@@ -10,7 +10,9 @@
 Joints: pan lift elbow flex roll grip (ids 1-6).  Goals are clamped to the follower_arm calibration range.
 Every move polls at ~20 Hz; a joint at >= STALL_LOAD % load that moved < 2 ticks for 0.4 s, or any temp >= 55 C,
 stops the move: every joint gets goal := present (hold).  Ctrl-C does the same.
-RAM Torque_Limit from tc_teleop (80 % body, gripper 0.25 N.m) stays until power-off; `read` shows it.
+RAM Torque_Limit from tc_teleop (80 % body, gripper 0.132 N.m) stays until power-off; `read` shows it.
+`move` / `goto` with grip set the gripper motor to 0.132 N.m first.  Only on the command line: move() called from another
+script leaves the limit alone.
 """
 from __future__ import annotations
 
@@ -23,6 +25,7 @@ from scservo_sdk import PacketHandler, PortHandler
 
 NAMES = ["pan", "lift", "elbow", "flex", "roll", "grip"]
 CAL_KEYS = ["shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll", "gripper"]
+import grip_cap  # noqa: E402
 import tc_config  # noqa: E402  (machine-specific settings: config.json, see config.example.json)
 CAL = json.load(open(tc_config.CALIBRATION))
 MAX_STEP = 50.0                      # deg per joint per call (planned + FK-checked moves)
@@ -137,6 +140,16 @@ def wr(i, addr, n, v):
             if c == 0:
                 return
     raise IOError(f"write id {i} addr {addr} failed")
+
+
+def set_grip_limit(nm):
+    """Gripper motor (id 6) RAM Torque_Limit := nm, read back.  Only that register: no goal, no torque on / off."""
+    raw = grip_cap.raw_for(nm)
+    wr(6, 48, 2, raw)
+    got = rd(6, 48, 2)
+    if got != raw:
+        raise RuntimeError(f"gripper motor (id 6) Torque_Limit reads {got}, wrote {raw} ({nm} N.m)")
+    return raw
 
 
 _TRACE = {}
@@ -295,5 +308,10 @@ if __name__ == "__main__":
         pairs = dict(zip(a[1::2], a[2::2]))
         s = state()
         goals = {n: (s[n]["pos"] + float(v) * TPD if cmd == "move" else float(v)) for n, v in pairs.items()}
+        if "grip" in goals:                  # here, not in move(): seat.py imports this module and needs its 0.25 N.m
+            try:
+                set_grip_limit(grip_cap.TOOL_SESSION_NM)
+            except (RuntimeError, IOError) as ex:
+                raise SystemExit(f"jog.py: nothing moved, gripper motor limit not set: {ex}")
         move(goals)
     port.closePort()

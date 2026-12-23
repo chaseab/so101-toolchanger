@@ -2,12 +2,16 @@
 """Fast offline tests for real_io / jobs / gripcal on the kinematic fake bus (no serial port, no MuJoCo).
     cd toolchanger/swap;  python -m unittest test_real_io -v
 The MuJoCo end-to-end fault tests are in test_real_io_twin.py."""
+import contextlib
+import io
 import json
 import math
 import os
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest import mock
 
 import numpy as np
 
@@ -15,6 +19,7 @@ import fakebus as FB
 import gripcal
 import jobs
 import real_io as R
+import run_swap
 import swap_routine as SR
 import tool_session
 from real_io import J, sweep
@@ -86,6 +91,18 @@ class Pure(unittest.TestCase):
         self.assertFalse(R.in_zone((-30, 0, 45)))           # E
         self.assertFalse(R.in_zone((-60, 45, 0)))           # F
 
+    def test_missing_robust_teleop_stops_before_connecting(self):
+        a, out = SimpleNamespace(no_server_check=False, server="", port="none", id="none"), io.StringIO()
+        with mock.patch.object(run_swap, "server_busy", return_value=None) as busy, \
+                mock.patch.object(run_swap.sweep, "connect_real", return_value="robot") as connect:
+            with mock.patch.object(run_swap.importlib.util, "find_spec", return_value=None), contextlib.redirect_stdout(out):
+                self.assertIsNone(run_swap.connect(a))
+            self.assertEqual(out.getvalue(), "robust_teleop.py is missing, arm not touched\n")
+            busy.assert_not_called()
+            connect.assert_not_called()
+            with mock.patch.object(run_swap.importlib.util, "find_spec", return_value=object()):
+                self.assertEqual(run_swap.connect(a), "robot")
+
     def test_gripcal(self):
         stock = json.loads(json.dumps(FB.DEFAULT_CAL))
         stock["gripper"] = dict(FB.STOCK_GRIPPER)
@@ -114,11 +131,11 @@ class Sessions(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(len(out["twists"]), 4)
         self.assertEqual(rob.bus.regs["Torque_Limit"]["wrist_roll"], 1000)          # restored at the end
-        self.assertEqual(rob.bus.regs["Torque_Limit"]["gripper"], 85)               # session cap all along
+        self.assertEqual(rob.bus.regs["Torque_Limit"]["gripper"], 45)               # 0.132 N.m at the end
         self.assertFalse(any(rob.bus.torque_on(m) for m in FB.ALL))                 # released at home (rest)
         self.assertLess(max(abs(rob.arm.pos[j] - sweep.REST_EXPECTED[j]) for j in J[:4]), sweep.PARK_TOL_DEG)
         caps = [v for _, v in writes(rob.bus, "Torque_Limit") if "gripper" in v]
-        self.assertTrue(all(v["gripper"] <= 85 for v in caps))
+        self.assertEqual([v["gripper"] for v in caps], [45, 85, 45, 45])     # connect, ladder, after it, park
 
     def test_estop_outside_contact_holds(self):
         rob = FB.kinematic_robot()
@@ -178,7 +195,90 @@ class Sessions(unittest.TestCase):
         code, tc = session(rob, jobs.job_twist([0.45], 2, {}))
         self.assertNotEqual(code, 0)
         self.assertTrue(any("gripper cap lost" in e for e in tc.events))
-        self.assertEqual(rob.bus.regs["Torque_Limit"]["gripper"], 85)               # re-capped
+        self.assertEqual(rob.bus.regs["Torque_Limit"]["gripper"], 45)               # re-capped
+
+    def test_gripper_limit_around_a_swap(self):
+        """0.132 N.m (raw 45) after connect and after every swap, 0.25 (85) inside it, for each way a swap can end."""
+        def swap_that(ending):
+            def fn(dock):
+                sw = self.sw
+                sw.io.set_gripper_torque(sw.cfg.gripper_torque)     # what Swapper.pick / drop do first
+                self.during = self.reg()
+                if ending == "stopped while engaged":
+                    sw.io.tc.engaged = True
+                if ending in ("ok", "not ok"):
+                    return {"ok": ending == "ok"}
+                raise SR.SwapError(ending)
+            return fn
+
+        for ending in ("ok", "not ok", "stopped in free air", "stopped while engaged"):
+            with self.subTest(ending):
+                rob = FB.kinematic_robot()
+                self.reg = lambda: rob.bus.regs["Torque_Limit"]["gripper"]
+                seen = {}
+
+                def job(tc):
+                    io = R.RealIO(tc)
+                    seen["before connect limits"] = self.reg()
+                    io.setup(False)
+                    seen["connect"] = self.reg()
+                    io.resync()
+                    self.sw = R.RealSwapper(io, SR.Config(), SR.FrictionCal(), log=tc.note)
+                    seen["swapper"] = self.reg()
+                    seen["ok"] = self.sw.run(swap_that(ending), SR.DockTeach("d", [0] * 5))["ok"]
+                    seen["after"], seen["expected"] = self.reg(), tc.grip_raw
+                session(rob, job)
+                self.assertEqual(seen, {"before connect limits": 500, "connect": 45, "swapper": 45, "ok": ending == "ok",
+                                        "after": 45, "expected": 45})
+                self.assertEqual(self.during, 85)
+                self.assertEqual(self.reg(), 45)                    # after the park / hold
+
+    def test_gripper_limit_around_the_twist_test(self):
+        """0.25 N.m (85) on every tick of a twist, 0.132 (45) after it: finished, quit, error, STOP file, Ctrl-C."""
+        for ending in ("done", "quit", "error", "stop file", "ctrl-c"):
+            with self.subTest(ending):
+                rob = FB.kinematic_robot()
+                regs, holder, seen, asked = rob.bus.regs["Torque_Limit"], {}, set(), []
+
+                def hook(arm):
+                    if regs["wrist_roll"] != 450:                   # only while a 45 % twist runs
+                        return
+                    seen.add(regs["gripper"])
+                    if ending == "error":
+                        raise RuntimeError("injected")
+                    if ending == "stop file":
+                        STOP.write_text("stop")
+                    if ending == "ctrl-c":
+                        holder["tc"].stop.sigint = True
+
+                def ask(p):
+                    asked.append(p)
+                    return "q" if ending == "quit" and len(asked) == 2 else ""
+                rob.arm.hooks.append(hook)
+                code, tc = session(rob, jobs.job_twist([0.45], 1, {}), ask=ask, on_tc=lambda t: holder.setdefault("tc", t))
+                self.assertEqual(code == 0, ending in ("done", "quit"))
+                self.assertEqual(seen, {85})
+                self.assertEqual((regs["gripper"], tc.grip_raw), (45, 45))
+
+    def test_failed_limit_write_after_a_good_swap_is_a_fault(self):
+        rob = FB.kinematic_robot()
+        caught = []
+
+        def job(tc):
+            io = R.RealIO(tc)
+            io.setup(False)
+            sw = R.RealSwapper(io, SR.Config(), SR.FrictionCal(), log=tc.note)
+
+            def fn(dock):
+                rob.bus.fail_when(lambda op, reg: reg == "Torque_Limit")
+                return {"ok": True}
+            try:
+                sw.run(fn, SR.DockTeach("d", [0] * 5))
+            except R.ContactFault as e:
+                caught.append(str(e))
+            rob.bus.fail_when(None)
+        session(rob, job)
+        self.assertEqual(len(caught), 1)
 
     def test_teach_limp_body_only(self):
         rob = FB.kinematic_robot()

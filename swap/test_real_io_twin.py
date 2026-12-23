@@ -88,7 +88,15 @@ class Kinematics(unittest.TestCase):
 
 class Twin(unittest.TestCase):
     def test_a_nominal_raw_load(self):
-        r = twin_run(raw_load=True)                        # undecoded Present_Load sign bits: no false trips
+        limits = set()                                     # gripper limit on every tick while engaged with the dock
+
+        def f(a, rob, h, st):
+            if h.get("tc") and h["tc"].engaged:
+                limits.add(rob.bus.regs["Torque_Limit"]["gripper"])
+        r = twin_run(raw_load=True, fault=f)               # undecoded Present_Load sign bits: no false trips
+        self.assertEqual(limits, {85})                     # the lock blade keeps 0.25 N.m
+        caps = [v["gripper"] for _, op, reg, v in r["rob"].bus.ops if reg == "Torque_Limit" and "gripper" in v]
+        self.assertEqual(caps, [45, 85, 45, 85, 45, 85, 45, 45])       # connect, swapper set-up, drop, pick, park
         self.assertEqual(r["code"], 0, r["tc"].events[-6:])
         res = r["out"]["results"]
         self.assertTrue(all(x["ok"] for x in res))
@@ -110,7 +118,7 @@ class Twin(unittest.TestCase):
         assert_held(self, r)
         self.assertTrue(r["st"]["engaged"])
         self.assertEqual(r["rob"].bus.regs["Torque_Limit"]["wrist_roll"], 250)
-        self.assertEqual(r["rob"].bus.regs["Torque_Limit"]["gripper"], 85)
+        self.assertEqual(r["rob"].bus.regs["Torque_Limit"]["gripper"], 45)
 
     def test_c_comms_dropout_in_contact_holds(self):
         def f(a, rob, h, st):
@@ -175,7 +183,7 @@ class Twin(unittest.TestCase):
                 rob.bus.reboot("gripper")
         r = twin_run(actions=(("drop", "post1"),), fault=f)
         assert_held(self, r, tol=4.0)
-        self.assertEqual(r["rob"].bus.regs["Torque_Limit"]["gripper"], 85)        # re-capped by the hold
+        self.assertEqual(r["rob"].bus.regs["Torque_Limit"]["gripper"], 45)        # re-capped by the hold
 
 
 if __name__ == "__main__":

@@ -8,8 +8,8 @@
    pushes them in the UNLOCK direction, which only the V flanks hold: ~0.6 N.m with the r2 plungers (~10 N each
    plus ~1.5 N ramp lift, ~34 N total; v3.1 had 0.93 N.m at 3 x 14.8 + lift = 48.8 N; scaled by preload).  1.47 N.m > 0.6 N.m -> the tool
    twists out of its seat the first time a teleop/policy session opens the gripper hard.  The fin ray needs only
-   1.2-2.4 N at its 5 mm squeeze (gripper/PLAN.md, cfe x1.28); 0.25 N.m gives 12.5 N per jaw (m1 z20 pinion), so
-   the cap costs nothing.  Call apply_session_limits(robot.bus) right after robot.connect() in ANY script that
+   1.2-2.4 N at its 5 mm squeeze (gripper/PLAN.md, cfe x1.28).  The default is grip_cap.TOOL_SESSION_NM = 0.132 N.m;
+   a swap raises it to 0.25 for the lock blade, and real_io puts 0.132 back after every pick / drop.  Call apply_session_limits(robot.bus) right after robot.connect() in ANY script that
    runs the arm with a changer tool on it (teleop, record, eval, the swap RealIO).
    Also: calibrate each tool's gripper range so the OPEN end is >= 3 deg short of the open stop (the P loop then
    never stalls against it).
@@ -47,10 +47,11 @@ PROTECTION_REGS = ("Max_Torque_Limit", "Protection_Current", "Protective_Torque"
                    "Over_Current_Protection_Time", "Minimum_Startup_Force", "CW_Dead_Zone", "CCW_Dead_Zone")
 
 
-def apply_session_limits(bus: Any, nm: float = grip_cap.CHANGER_MAX_NM) -> int:
-    """Gripper cap for a changer session (<= 0.25 N.m; pass grip_cap.FINRAY_STOCK_NM-style lower values for fin rays).
-    Delegates to grip_cap.apply_grip_cap (RAM Torque_Limit + read-back).  Call ONCE after connect, then
-    grip_cap.verify_grip_cap() every few seconds; swap_routine's per-swap 0.085 (= 0.25 N.m) is within the cap."""
+def apply_session_limits(bus: Any, nm: float = grip_cap.TOOL_SESSION_NM) -> int:
+    """Gripper cap for a changer session: 0.132 N.m unless you pass another value (<= 0.25 N.m).
+    Delegates to grip_cap.apply_grip_cap (RAM Torque_Limit + read-back).  Call after every connect AND after
+    every swap (swap_routine sets 0.085 = 0.25 N.m and leaves it; real_io.RealSwapper does this call for you), then
+    grip_cap.verify_grip_cap() every few seconds."""
     if nm > grip_cap.CHANGER_MAX_NM:
         raise ValueError(f"changer gripper cap {nm} N.m > {grip_cap.CHANGER_MAX_NM} (2x margin to the unlock hold)")
     return grip_cap.apply_grip_cap(bus, nm)

@@ -238,7 +238,8 @@ def _approach(tc: R.TcSweep, target: Sequence[float], label: str) -> None:
 def job_twist(levels: Sequence[float], tries: int, out: Dict[str, Any],
               service: Optional[Sequence[float]] = None) -> Callable[[R.TcSweep], None]:
     """Roll-only twists at the SERVICE pose (arm torque-held).  Lock = roll from entry to lock - overtravel; unlock =
-    lock to entry + overtravel; each at Torque_Limit `level`, then relax to 25 %.  Every twist waits for ENTER."""
+    lock to entry + overtravel; each at Torque_Limit `level`, then relax to 25 %.  Every twist waits for ENTER.
+    The gripper motor holds the blade at 0.25 N.m during the ladder, as in a swap, then goes back to 0.132."""
 
     def twist(tc: R.TcSweep, io: R.RealIO, body: np.ndarray, r0: float, r1: float, r_rest: float, level: float):
         tc.check_stop()                          # critic B2: never write 85 % after a Ctrl-C at the prompt
@@ -289,6 +290,10 @@ def job_twist(levels: Sequence[float], tries: int, out: Dict[str, Any],
         out.update(service=sv.round(2).tolist(), r_entry=r_entry, r_lock=r_lock, protection=io.protection,
                    protection_warnings=io.protection_warnings, protection_notes=io.protection_notes, twists=[])
         tc.hands_on = True        # from here a person may hold the tool on the coupling: any failure HOLDS (B2)
+        with io.swap_limit():
+            ladder(tc, io, body, r_entry, r_lock, over)
+
+    def ladder(tc: R.TcSweep, io: R.RealIO, body: np.ndarray, r_entry: float, r_lock: float, over: float) -> None:
         for level in levels:
             skip = False
             for k in range(tries):

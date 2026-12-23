@@ -98,7 +98,7 @@ The runner that produced the Nov 2 100-cycle results is in `swap/` (controller `
 - `LICENSES/` license texts. `NOTICE` upstream credits.
 
 Not included: SO-ARM100 / Feetech servo meshes (get them upstream), calibration files, footage, print files (gcode/3mf). Trial logs are in `data/`.
-**Dependencies:** `splat/` (SO-101 kinematics) and `grip_cap.py` are now vendored in `swap/`. Still missing: `robust_teleop` (LeRobot bus retry patch, used only by `tc_teleop.py` and `splat/sweep.py`'s `connect_real`), MuJoCo for `sim_io.py`, and the `qtraj` trajectory player (hand-handoff and expressive moves only). Machine-specific settings (serial port, capture folder, calibration file) live in `swap/config.json`; copy `swap/config.example.json` to start.
+**Dependencies:** `splat/` (SO-101 kinematics) and `grip_cap.py` are now vendored in `swap/`. Still missing: `robust_teleop` (LeRobot bus retry patch, used only by `tc_teleop.py` and `splat/sweep.py`'s `connect_real`), MuJoCo for `sim_io.py`, and the `qtraj` trajectory player (hand-handoff and expressive moves only). `tc_teleop.py`, `run_swap.py` and `gripcal.py measure` on a real arm don't start without `robust_teleop.py`, which isn't in this repo. Machine-specific settings (serial port, capture folder, calibration file) live in `swap/config.json`; copy `swap/config.example.json` to start.
 
 ## Licenses
 | What | Where | License |

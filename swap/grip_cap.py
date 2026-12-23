@@ -10,7 +10,10 @@ every connect, and teleop / policies close the gripper until it stalls (stock ja
   FINRAY_STOCK_NM 0.15 -> ~2.7 N.  Bench test F2 (redteam/ARM_REDTEAM.html) checks it still closes reliably at
   5 % (gear friction / Minimum_Startup_Force) and holds a Jenga block; change the value HERE only.
 * Tool changer: opening against the jaw stop twists the coupling in the UNLOCK direction (V-flank hold ~0.6 N.m at the
-  r2 plungers).  CHANGER_MAX_NM 0.25 (= swap_routine Config.gripper_torque 0.085) keeps a 2x margin.  NOTE: the
+  r2 plungers).  CHANGER_MAX_NM 0.25 (= swap_routine Config.gripper_torque 0.085) keeps a 2x margin and is
+  the upper limit; the swap itself uses it, because the same motor turns the lock blade and nobody has tested the blade
+  at less.  TOOL_SESSION_NM 0.132 is the default whenever no swap is running: the printed drive shaft of a gripper tool
+  gives way at about 0.5-0.8 N.m (calculated), and 0.132 is the lowest setting that closed the FR1 jaws.  NOTE: the
   changer gripper tool's m1 z20 pinion (r 10 mm) turns 0.15 N.m into ~7.5 N PER JAW, 3x what a fin ray wants; its
   body (still concept) must gear down (pitch r ~25 mm) or use rigid pads - see the red-team page.
 
@@ -18,7 +21,7 @@ Register: only the RAM Torque_Limit (addr 48).  Max_Torque_Limit is EEPROM and l
 Lock=1, so writing it mid-session is unreliable; RAM is enough because a servo that reboots (brown-out) comes back
 with RAM = Max_Torque_Limit -> call verify_grip_cap() every few seconds in the control loop and stop if it fails.
 
-Use, once, right after robot.connect():   apply_grip_cap(robot.bus, FINRAY_STOCK_NM)   (or CHANGER_MAX_NM)
+Use, once, right after robot.connect():   apply_grip_cap(robot.bus, FINRAY_STOCK_NM)   (or TOOL_SESSION_NM with a tool on)
 """
 from __future__ import annotations
 
@@ -26,7 +29,8 @@ from typing import Any
 
 STALL_NM = 30 * 0.0980665          # STS3215 12 V
 FINRAY_STOCK_NM = 0.15
-CHANGER_MAX_NM = 0.25
+CHANGER_MAX_NM = 0.25              # upper limit; used only for a swap or a twist test
+TOOL_SESSION_NM = 0.132            # default with a changer tool on, outside a swap
 UNLOCK_HOLD_NM_EST = 0.6           # changer V-flank hold, unlock direction (estimate; coupon C1 measures it)
 
 

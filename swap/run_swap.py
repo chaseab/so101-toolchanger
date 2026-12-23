@@ -14,13 +14,14 @@ Run in the lerobot venv from toolchanger/swap:   python run_swap.py ...
 
 Every motion command: --dry-run runs it on a fake bus (twist / friction / teach: kinematic arm; swap: the MuJoCo
 twin) - no serial port.  Without --dry-run it asks you to type MOVE first.  Defaults are the safe ones: --speed 0.5,
-gripper capped for the whole session, roll 85 % only inside the twist.  E-stop: Ctrl-C in this window or `stop` /
+gripper motor at 0.132 N.m (0.25 only in a swap or twist), roll 85 % only inside the twist.  E-stop: Ctrl-C in this window or `stop` /
 the stop button: the arm HOLDS torque in place (never parks into a dock); then you choose PARK / LIMP / exit holding.
 The 12 V switch drops the arm: use it only with a hand under the arm.
 """
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import sys
 import time
@@ -97,6 +98,9 @@ def server_busy(url: str):
 
 def connect(a):
     """Real connect through sweep.connect_real (robust_teleop retry patch, calibration write if needed)."""
+    if importlib.util.find_spec("robust_teleop") is None:      # connect_real imports it; the dry runs never get here
+        print("robust_teleop.py is missing, arm not touched")
+        return None
     if not a.no_server_check:
         why = server_busy(a.server)
         if why:

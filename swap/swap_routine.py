@@ -10,7 +10,7 @@ until the lock coupon has passed (DESIGN_v4.md).  Dry-run on the real bus = read
 Units: joint angles in degrees (encoder space, as lerobot reports them), loads as a fraction of stall, mm for the
 Cartesian offsets in the DOCK frame (x = along the tool axis into the wall, z = up).
 
-RealIO contract (2026-10-05, see tool_session.py): call tool_session.apply_session_limits(bus) after every connect
+RealIO contract (2026-10-05, see tool_session.py): call tool_session.apply_session_limits(bus) after every connect and swap
 (lerobot sets the gripper to 50 % = 1.47 N.m, > the ~0.6 N.m unlock hold); face_offset_q must use
 fk.lerobot_obs_to_q / q_to_lerobot_action (fitted zero offsets, wrist_flex -27.9 deg) and pass
 tool_session.check_kinematics_bridge; load docks only via load(path, calibration_fingerprint()).
@@ -73,7 +73,7 @@ class Config:
     weight_load_min: float = 0.015     # |wrist_flex load| at pose F differs by >= this with vs without the tool
     retries: int = 2                    # attempt 2/3 shift the standoff -0.8 / +0.8 mm vertically (search)
     retry_dz_mm: tuple = (0.0, -0.8, 0.8)   # R3: within the pin-tip / cavity margin (23.8 vs 24.2 at 0.8)
-    gripper_torque: float = 0.085       # = 0.25 N.m, the v3.1 cap (V hold >= 0.6 N.m), always set before a swap
+    gripper_torque: float = 0.085       # = 0.25 N.m, the v3.1 cap (V hold >= 0.6 N.m), set before a swap; RealSwapper lowers it after
     roll_torque_free: float = 0.25      # v3.1: low roll torque except inserting (0.55) / twisting (0.85)
     away_mm: tuple = (-40.0, 80.0)      # 10/27: away pose F (dx back, dz up), dock frame. Old (-60, 45) needs lift -115 at the taught dock (~230 mm reach); this needs lift -70.5, elbow 71
     temp_pause_c: float = 55.0          # v3.1 R2 #23
@@ -228,7 +228,7 @@ class Swapper:
     # ------------------------------------------------------------------ the swap
     def pick(self, dock: DockTeach) -> dict:
         cfg = self.cfg
-        self.io.set_gripper_torque(cfg.gripper_torque)          # every swap (a tool session may have raised it)
+        self.io.set_gripper_torque(cfg.gripper_torque)          # every swap (outside a swap it is 0.132 N.m)
         self.io.set_roll_torque(cfg.roll_torque_free)
         entry = -0.3
         A3, A = (0, 3, 0), (0, 35, 0)

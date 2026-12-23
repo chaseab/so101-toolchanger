@@ -59,6 +59,10 @@ class HiLog:
 class Desk:
     def __init__(self):
         import capguard; self.capguard = capguard
+        try:                                                # before anything else is written: no limit, no start
+            J.set_grip_limit(J.grip_cap.TOOL_SESSION_NM)
+        except (RuntimeError, IOError) as ex:
+            raise SystemExit(f"nudge_web not started, arm not touched: gripper motor limit not set: {ex}")
         for i in range(1, 6):
             if not J.rd(i, 40, 1):
                 J.wr(i, 42, 2, J.rd(i, 56, 2)); J.wr(i, 40, 1, 1)

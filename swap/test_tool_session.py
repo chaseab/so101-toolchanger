@@ -2,8 +2,11 @@
 """Offline tests for tool_session + swap_routine save/load (mock bus, no hardware).
 python -m unittest test_tool_session   (cwd toolchanger/swap, lerobot venv for numpy)"""
 import os
+import sys
 import tempfile
+import types
 import unittest
+from unittest import mock
 
 import swap_routine as S
 import tool_session as T
@@ -23,10 +26,34 @@ class Bus:
 class ToolSession(unittest.TestCase):
     def test_session_cap(self):
         b = Bus()
-        self.assertEqual(T.apply_session_limits(b), 85)
-        self.assertEqual(b.r["Torque_Limit"], 85)
+        self.assertEqual(T.apply_session_limits(b), 45)              # no number given: 0.132 N.m
+        self.assertEqual(b.r["Torque_Limit"], 45)
+        self.assertEqual(T.apply_session_limits(b, T.grip_cap.CHANGER_MAX_NM), 85)      # 0.25 still allowed
         with self.assertRaises(ValueError):
             T.apply_session_limits(Bus(), 0.3)
+
+    def test_teleop_cap(self):
+        """tc_teleop's configure() on the mock bus, with stand-ins for lerobot and robust_teleop."""
+        class Follower:
+            def configure(self):
+                self.bus.write("Torque_Limit", "gripper", 500)
+
+            def send_action(self, action):
+                return action
+        mods = {n: types.ModuleType(n) for n in ("robust_teleop", "lerobot", "lerobot.robots", "lerobot.robots.so_follower",
+                                                 "lerobot.robots.so_follower.so_follower")}
+        mods["lerobot.robots.so_follower.so_follower"].SOFollower = Follower
+        path = list(sys.path)
+        self.addCleanup(lambda: sys.path.__setitem__(slice(None), path))
+        self.addCleanup(sys.modules.pop, "tc_teleop", None)
+        with mock.patch.dict(sys.modules, mods):
+            import tc_teleop  # noqa: F401  (patches Follower.configure)
+        rob, caps = Follower(), {}
+        rob.bus = types.SimpleNamespace(motors=["gripper"], read=lambda n, m, normalize=True: caps[n, m],
+                                        write=lambda n, m, v, normalize=True: caps.__setitem__((n, m), v))
+        rob.config = types.SimpleNamespace(max_relative_target=8.0)
+        rob.configure()
+        self.assertEqual(caps["Torque_Limit", "gripper"], 45)
 
     def test_fingerprint_ignores_gripper(self):
         d = {"shoulder_lift": {"homing_offset": 1, "range_min": 2, "range_max": 3},

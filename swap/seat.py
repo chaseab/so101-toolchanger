@@ -7,7 +7,8 @@ Start: master free, roll at the entry angle (lock + ~47 deg), tool axis roughly 
 1. stream along the tool axis (smooth.py's IK plan + integral loop) until CONTACT: the integral push on elbow/lift grows
    > 1.5 deg past its free-motion value or elbow load rises > 10 % over its free baseline (10/29: contact showed as
    load 14 -> 36 % with < 0.5 deg lag, so lag alone is blind to it).
-2. hold contact + 1 mm preload and sweep the blade (gripper servo, Torque_Limit cap 0.25 N.m) up to 180 deg, then back;
+2. hold contact + 1 mm preload and sweep the blade (gripper servo, Torque_Limit 0.25 N.m from here to the end of the
+   script, then 0.132, also after an error or Ctrl-C) up to 180 deg, then back;
    the blade dropping into the rotor slot = the face advancing >= 2 mm along the axis (DESIGN_v4: a mis-parked rotor
    stops the insertion ~4 mm short).
 3. push on to full depth (second contact), release the preload to ~light, twist roll -47 deg; LOCK = roll peak load
@@ -107,7 +108,7 @@ def hold_at(st, s, secs, phase):
 
 
 def blade_search(st, s_hold, y_contact):
-    """Sweep the blade +180 then -180 deg from where it is (inside the tc calibration range) at the 0.25 N.m cap."""
+    """Sweep the blade +180 then -180 deg from where it is (inside the tc calibration range) at 0.25 N.m (set by main)."""
     b0 = J.rd(6, 56, 2)
     lo, hi = 60, 4030                                       # follower_arm_tc wide range (57..4039) minus margin
     for direction in (+1, -1):
@@ -133,6 +134,7 @@ def main():
         if "--contact-only" in a:
             code = 0; return
         s_hold = s_c + 1.0
+        J.set_grip_limit(J.grip_cap.CHANGER_MAX_NM)         # the lock blade is only tested at 0.25 N.m
         ok, bgoal, y = blade_search(st, s_hold, y_c)
         if not ok:
             print("blade search: the face never advanced 2 mm -> no rotor slot found"); code = 2; return
@@ -159,8 +161,16 @@ def main():
     except KeyboardInterrupt:
         print("Ctrl-C -> HOLD"); J.hold()
     finally:
-        J.hold(); st.close(); LOG.close(); print("log", LOG.name)
-        sys.exit(code)
+        try:
+            J.hold()
+        finally:
+            try:
+                J.set_grip_limit(J.grip_cap.TOOL_SESSION_NM)
+            except (RuntimeError, IOError) as e:
+                code = 1; print("gripper motor limit NOT back at 0.132 N.m:", e)
+            finally:
+                st.close(); LOG.close(); print("log", LOG.name)
+                sys.exit(code)
 
 
 if __name__ == "__main__":

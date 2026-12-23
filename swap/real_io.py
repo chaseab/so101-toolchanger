@@ -31,6 +31,7 @@ import signal
 import sys
 import threading
 import time
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
@@ -709,6 +710,10 @@ class TcSweep(sweep._Sweep):
             raise ContactFault(f"wrist_roll Torque_Limit read back {got}, wrote {raw}")
         self.roll_tl = raw
 
+    def apply_tool_limit(self) -> None:
+        """Gripper motor to the limit outside a swap (0.132 N.m); grip_raw = what _watch expects to read back."""
+        self.grip_raw = tool_session.apply_session_limits(self.robot.bus)
+
     def set_profile(self, kind: str) -> None:
         """'slow' = connect_real's profile (Acceleration 20, Goal_Velocity 300) for the leashed approach / park legs;
         'fast' = lerobot's (what the sim's servo model was fitted on) for the routine and the twist."""
@@ -726,7 +731,7 @@ class TcSweep(sweep._Sweep):
     def hold_in_place(self, reason: str) -> None:
         """Keep torque ON where the arm is: body goal = measured + the last holding offset clipped to the friction
         clamp (keeps gravity support, drops any push into an obstruction); roll at its measured angle at 25 %; the
-        gripper cap re-applied.  Never parks, never changes P.  Safe to call more than once."""
+        gripper to 0.132 N.m, also mid-swap.  Never parks, never changes P.  Safe to call more than once."""
         first = not self._holding
         self._holding = True
         self.fault_hold = True
@@ -759,7 +764,7 @@ class TcSweep(sweep._Sweep):
             self._hold_pose = pose
         pose = dict(self._hold_pose)
         for what, fn in (("roll Torque_Limit 25 %", lambda: self.set_roll_limit(0.25)),
-                         ("gripper cap", lambda: grip_cap.apply_grip_cap(self.robot.bus, grip_cap.CHANGER_MAX_NM))):
+                         ("gripper cap", self.apply_tool_limit)):
             try:
                 fn()
             except Exception as exc:  # noqa: BLE001
@@ -832,7 +837,7 @@ class TcSweep(sweep._Sweep):
             self.note(f"park: roll Torque_Limit write failed ({exc!r})")
         if self.grip_raw is not None:            # a rebooted gripper servo comes back at 1.47 N.m: re-cap first
             try:
-                grip_cap.apply_grip_cap(self.robot.bus, grip_cap.CHANGER_MAX_NM)
+                self.apply_tool_limit()
             except Exception as exc:  # noqa: BLE001
                 self.note(f"park: gripper cap re-apply failed ({exc!r})")
         if self.retreat is not None:
@@ -910,7 +915,7 @@ class RealIO:
     # -- session setup (after connect, before any motion)
     def setup(self, need_twist: bool) -> None:
         bus = self.tc.robot.bus
-        self.tc.grip_raw = tool_session.apply_session_limits(bus)      # gripper <= 0.25 N.m for the whole session
+        self.tc.apply_tool_limit()                    # gripper 0.132 N.m; 0.25 only in a swap or twist test
         self.tc._last_grip_verify = self.tc.clock()
         self.tc.roll_tl0 = int(bus.read("Torque_Limit", "wrist_roll", normalize=False))
         self.tc.roll_tl = self.tc.roll_tl0
@@ -977,6 +982,20 @@ class RealIO:
         if grip_cap.raw_for(nm) > grip_cap.raw_for(grip_cap.CHANGER_MAX_NM):     # compare registers, not floats
             raise SR.SwapError(f"gripper {nm:.2f} N.m > changer cap {grip_cap.CHANGER_MAX_NM}")
         self.tc.grip_raw = grip_cap.apply_grip_cap(self.tc.robot.bus, nm)
+
+    @contextmanager
+    def swap_limit(self):
+        """Gripper motor at the swap's 0.25 N.m inside the block, 0.132 after it, however it ends."""
+        self.set_gripper_torque(SR.Config().gripper_torque)
+        try:
+            yield
+        except BaseException:
+            try:
+                self.tc.apply_tool_limit()
+            except Exception as exc:  # noqa: BLE001  keep the first fault; the hold / park tries again
+                self.tc.note(f"gripper limit not lowered ({exc!r})")
+            raise
+        self.tc.apply_tool_limit()
 
     def write(self, q_goal, blade_goal) -> None:
         tc, cfg = self.tc, self.cfg
@@ -1098,6 +1117,18 @@ class RealSwapper(SR.Swapper):
         io.swapper = self
         io.routine_hz = cfg.hz
         super().__init__(io, cfg, fric, log)
+        io.tc.apply_tool_limit()                # the base class set the swap's 0.25; pick / drop set it again themselves
+
+    def run(self, fn, dock):
+        """One swap at the swap limit, then back to the tool limit, however it ended."""
+        res = super().run(fn, dock)             # never raises an Exception: a fault comes back as ok = False
+        try:
+            self.io.tc.apply_tool_limit()
+        except Exception as exc:  # noqa: BLE001
+            self.log(f"gripper limit after the swap failed ({exc!r})")
+            if res.get("ok"):
+                raise ContactFault(f"gripper limit not lowered after the swap ({exc!r})") from None
+        return res
 
     def _path(self, dock, a, b):
         self._seg = (tuple(a), tuple(b))
