@@ -1,6 +1,6 @@
 # Bill of materials
 
-**One tool changer = 19 printed parts (22 pieces, about 646 g of filament: 645 g PLA + 1.2 g TPU) plus the hardware below.** That is the arm-side master + one tool coupler + one dock (v5, with the R1 retrofit kit). Older versions, alternates, test coupons, the optional R2 head and T-gauge, the FR1 tool (section D) and the future tools are not counted.
+**One tool changer = 18 printed parts (21 pieces, about 633 g of filament: 632 g PLA + 1.2 g TPU) plus the hardware below.** That is the arm-side master + one tool coupler + one dock (v5, with the R1 retrofit kit). Older versions, alternates, test coupons, the optional R2 head and T-gauge, the FR1 tool (section D) and the future tools are not counted.
 
 How to read it: "Exact (what we used)" is the listing we actually bought (Amazon /dp link). Where we do not have the exact listing it says "none found" and only the Generic search link is given. Links go through a Logic Frame Co redirect (affiliate links may be used). Price is the pack price from our order line, or `~` if unknown. Printed-part grams are approximate (CAD volume x solid PLA density). The same data is in `BOM.csv` (with `exact_url`, `generic_url`, `search_q`).
 
@@ -25,7 +25,7 @@ The SO-101 arm itself is TheRobotStudio's design: https://github.com/TheRobotStu
 | tc-vhb-tape-strip | Double-sided tape strip 23.6 x 14.8 x 0.4 mm | 2 | stick the dock cradle columns to the dock foot | none found | [Generic](https://logicframeco.com/go/tc-vhb-tape-strip-search/github) | 23.6 x 14.8 x 0.4 mm, cut from 1 in tape |
 | tc-dock-table-fix | Dock frame to table: 1-2 C-clamps to the table edge (as used); optional alternatives: double-sided tape or 4 wood screws M4 or No. 6 (not M3) | 1 | fix the dock table frame to the table (C-clamped for the Nov 2 run; clamp count to confirm) | generic | [Generic](https://www.amazon.com/s?k=VHB+double+sided+mounting+tape) | 1-2 C-clamps on the table edge (as used); optional: tape under the frame, or 4x M4 or No. 6 countersunk wood screws through the corner holes (not M3) |
 | tc-ptfe-grease | PTFE grease, 0.75 oz tube | 1 | light coat on the locking surfaces | none found | [Generic](https://logicframeco.com/go/tc-ptfe-grease-search/github) | all-purpose PTFE grease |
-| tc-ca-glue | Cyanoacrylate gel glue | 1 | only if you glue the steel dowels (they can instead press in at a print pause) and for the lead-in skirt | none found | [Generic](https://logicframeco.com/go/tc-ca-glue-search/github) | clear CA gel |
+| tc-ca-glue | Cyanoacrylate gel glue | 1 | the plunger balls, the tool plate dowels, and the ring dowels if you printed without the pause | none found | [Generic](https://logicframeco.com/go/tc-ca-glue-search/github) | clear CA gel |
 | tc-pla-black | PLA filament 1.75 mm, black (2 x 1 kg) | 1 | most arm-side and dock parts | [Exact (what we used)](https://logicframeco.com/go/tc-pla-black/github) | [Generic](https://logicframeco.com/go/tc-pla-black-search/github) | 1.75 mm PLA |
 | tc-pla-white | PLA filament 1.75 mm, white | 1 | the FR1 gripper (body, cover, jaws), the coupling ring and the dock retrofit kit prints | none found | [Generic](https://logicframeco.com/go/tc-pla-white-search/github) | 1.75 mm PLA |
 | tc-tpu-95a | TPU 95A filament 1.75 mm | 1 | the FR1 fin ray fingers and the two small pads on the arm-side servo cage | none found | [Generic](https://logicframeco.com/go/tc-tpu-95a-search/github) | 1.75 mm TPU 95A |
@@ -34,13 +34,12 @@ The SO-101 arm itself is TheRobotStudio's design: https://github.com/TheRobotStu
 
 | part_id | part | qty | grams each | filament | used for | STL |
 |---|---|---|---|---|---|---|
-| **Master (arm side)** | 9 distinct, 11 pieces, ~112.1 g | | | | | |
+| **Master (arm side)** | 8 distinct, 10 pieces, ~98.7 g | | | | | |
 | tc-master-master-hub-v4 | Hub | 1 | 11.6 | PLA | arm side: bolts to the wrist-roll horn | [stl/master_v4/master_hub_v4.stl](../stl/master_v4/master_hub_v4.stl) |
 | tc-master-master-cage-v4 | Servo cage | 1 | 35.6 | PLA | arm side: holds the gripper servo | [stl/master_v4/master_cage_v4.stl](../stl/master_v4/master_cage_v4.stl) |
 | tc-master-master-strap-v4 | Hold-down strap | 1 | 2.4 | PLA | arm side: holds the servo in the cage | [stl/master_v4/master_strap_v4.stl](../stl/master_v4/master_strap_v4.stl) |
 | tc-master-master-carrier-v4 | Blade carrier | 1 | 1.8 | PLA | arm side: the blade that turns the tool rotor | [stl/master_v4/master_carrier_v4.stl](../stl/master_v4/master_carrier_v4.stl) |
 | tc-master-master-ring-v4q | Coupling ring | 1 | 45.5 | PLA | arm side: the three V-seats and windows of the twist-lock | [stl/master_v4/master_ring_v4q.stl](../stl/master_v4/master_ring_v4q.stl) |
-| tc-master-master-skirt-v4 | Lead-in skirt | 1 | 13.4 | PLA | arm side: guides the tool plate in | [stl/master_v4/master_skirt_v4.stl](../stl/master_v4/master_skirt_v4.stl) |
 | tc-master-master-backpad-tpu-v4 | Back pad | 1 | 1.0 | TPU | arm side: stops the servo lifting | [stl/master_v4/master_backpad_TPU_v4.stl](../stl/master_v4/master_backpad_TPU_v4.stl) |
 | tc-master-master-farpad-tpu-v4 | Far pad shim | 1 | 0.2 | TPU | arm side: shim under the strap | [stl/master_v4/master_farpad_TPU_v4.stl](../stl/master_v4/master_farpad_TPU_v4.stl) |
 | tc-master-master-plunger0-v4b | Ball plunger (3 identical; the other two STLs are the same part at the other seats) | 3 | 0.2 | PLA | arm side: carries the steel ball and spring | [stl/master_v4/master_plunger0_v4b.stl](../stl/master_v4/master_plunger0_v4b.stl) |
@@ -57,7 +56,7 @@ The SO-101 arm itself is TheRobotStudio's design: https://github.com/TheRobotStu
 | tc-dock-v5-cradle-col-l | R1 cradle column, left | 1 | 23.7 | PLA | dock R1 kit: guides the tool body into the dock | [stl/dock_v5/cradle_col_L.stl](../stl/dock_v5/cradle_col_L.stl) |
 | tc-dock-v5-cradle-col-r | R1 cradle column, right | 1 | 23.7 | PLA | dock R1 kit: guides the tool body into the dock | [stl/dock_v5/cradle_col_R.stl](../stl/dock_v5/cradle_col_R.stl) |
 | tc-dock-v5-stop-pad | R1 stop pad, D10 round (2 needed) | 2 | 0.2 | PLA | dock R1 kit: sets the plate gap to the wall | [stl/dock_v5/stop_pad.stl](../stl/dock_v5/stop_pad.stl) |
-| **Total** | 19 distinct, 22 pieces, ~646 g | | | | | |
+| **Total** | 18 distinct, 21 pieces, ~633 g | | | | | |
 
 ### Tools
 
@@ -88,6 +87,7 @@ Each added tool needs its own coupler. Each extra tool also wants its own dock: 
 | tc-m3x10-button | M3 x 10 button-head socket screw | 4 | attach the optional R2 dock head (4) | none found | [Generic](https://logicframeco.com/go/tc-m3x10-button-search/github) | M3 x 10 ISO 7380 |
 | tc-dock-v5-t-gauge | Optional T-gauge (alignment template; not used in the tested build) (printed, 19.6 g PLA) | 1 | optional: a flat template that sits in the frame's front V-notch; the tested dock was placed and its paths taught without it | [stl/dock_v5/t_gauge.stl](../stl/dock_v5/t_gauge.stl) | | |
 | tc-dock-v5-head-r2 | Optional R2 dock head (design only: not printed or fit-tested; needs one jigsaw cut) (printed, 80.1 g PLA) | 1 | optional dock head that replaces the old wall top | [stl/dock_v5/head_R2.stl](../stl/dock_v5/head_R2.stl) | | |
+| tc-master-master-skirt-v4 | Lead-in skirt (not used in my build) (printed, 13.4 g PLA) | 1 | a collar that glues onto the coupling ring to guide the tool plate in | [stl/master_v4/master_skirt_v4.stl](../stl/master_v4/master_skirt_v4.stl) | | |
 
 
 ## D. FR1 fin-ray gripper tool (built, runs on the changer)

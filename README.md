@@ -22,7 +22,7 @@ Links: [BOM](docs/BOM.md) · [STL files](stl/) · [STEP files](step/) · [Build 
 Tested on one SO-101 with a scripted controller (no learned policy).
 
 ## The changer
-Exploded view of the master (arm side), the tool coupler and the dock, with every printed part, screw, insert, dowel, ball, spring and magnet numbered and sized. Concept render from the current CAD, not a photo.
+Exploded view of the master (arm side), the tool coupler and the dock, with every printed part, screw, insert, dowel, ball, spring and magnet numbered and sized. Concept render from the CAD, not a photo. The drawings still show the lead-in skirt (#20). It isn't used in my build.
 
 ![SO-101 tool changer, exploded](docs/diagrams/changer_exploded.png)
 
@@ -48,7 +48,7 @@ The v5 dock retrofit (stop pads, cradle columns and the R2 head option), drawn w
 Oct 30: the arm, steered by hand, picks up a tool from the dock; three synced cameras, mostly sped up, no sound. [Video](https://github.com/chaseab/so101-toolchanger/releases/download/media-2026-10-30/manual_swap_teleop_multicam.mp4).
 
 ## Bill of materials
-**One tool changer (master + 1 tool coupler + 1 dock) = 19 printed parts (22 pieces, about 646 g) plus hardware.** Master 9 parts (11 pieces), tool coupler 3, dock 4 plus the 3-part R1 retrofit kit (4 pieces). Older versions, alternates, test coupons, the optional R2 dock head and T-gauge, and the future tools are not counted. Full table with sizes, grams, filament, exact listings we bought and generic search links: [docs/BOM.md](docs/BOM.md) (and `docs/BOM.csv`). It has four sections: A one tool changer, B per extra tool, C optional and future, D the FR1 gripper tool.
+**One tool changer (master + 1 tool coupler + 1 dock) = 18 printed parts (21 pieces, about 633 g) plus hardware.** Master 8 parts (10 pieces), tool coupler 3, dock 4 plus the 3-part R1 retrofit kit (4 pieces). Older versions, alternates, test coupons, the optional R2 dock head and T-gauge, and the future tools are not counted. Full table with sizes, grams, filament, exact listings we bought and generic search links: [docs/BOM.md](docs/BOM.md) (and `docs/BOM.csv`). It has four sections: A one tool changer, B per extra tool, C optional and future, D the FR1 gripper tool.
 
 Bought parts for one build:
 

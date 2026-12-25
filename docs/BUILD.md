@@ -4,9 +4,11 @@ How to print and put together one tool changer: the master on the arm, one tool 
 
 ![Exploded view, numbered](diagrams/changer_exploded.png)
 
+The drawings still show the lead-in skirt (#20). It isn't used in my build.
+
 ## 1. What you need
 
-- **Printed parts:** BOM section A (master, tool coupler, dock, R1 dock kit) and section D (FR1 tool). About 645 g of PLA for section A plus ~92 g of PLA and ~20 g of TPU for FR1 (plus 1.2 g of TPU pads in section A).
+- **Printed parts:** BOM section A (master, tool coupler, dock, R1 dock kit) and section D (FR1 tool). About 632 g of PLA for section A plus ~92 g of PLA and ~20 g of TPU for FR1 (plus 1.2 g of TPU pads in section A).
 - **Bought parts:** 9 steel dowels 3 x 12, 3 steel balls 5/32 in, 3 springs 5 x 0.7 x 10, 15 M3 heat-set inserts (about 5.7 mm long, into 4.0 mm holes), M3 screws (table below), 1-2 C-clamps (to fix the dock frame to the table edge), double-sided tape, PTFE grease, CA gel. Optional: two N52 magnets, 6 x 3 mm, one in the tool's neck and one in the dock floor, turned so they pull together. They're meant to keep a parked tool from sliding when the arm leaves. They play no part in the lock. Our tested dock has none, and we haven't tested the pair.
 - **Tools:** 2 mm and 2.5 mm hex keys, a soldering iron for the inserts (a printed stand keeps the iron straight), flush cutters, a printer that also prints TPU.
 - **An SO-101 follower arm.** The master replaces the stock gripper body; the gripper servo moves into the master's cage.
@@ -33,7 +35,6 @@ The STLs are saved in the assembled position, not lying on the bed. Orient them 
 | `stl/master_v4/master_strap_v4.stl` | 1 | as saved (flat) | |
 | `stl/master_v4/master_carrier_v4.stl` | 1 | flip | |
 | `stl/master_v4/master_ring_v4q.stl` | 1 | as saved | **pause after the layer at Z 6.0 mm** and drop the 6 dowels into the V slots, then resume |
-| `stl/master_v4/master_skirt_v4.stl` | 1 | as saved | |
 | `stl/master_v4/master_plunger0_v4b.stl` | 3 (+3 spare) | flip (head down) | the plunger1/2 files are the same part at the other seats; print a group of 6, small parts print better together |
 | `stl/master_v4/master_backpad_TPU_v4.stl` | 1 | flip | TPU (a PLA version is in the folder) |
 | `stl/master_v4/master_farpad_TPU_v4.stl` | 1 | flip | TPU (a PLA version is in the folder) |
@@ -95,7 +96,7 @@ The order below comes from the CAD notes (to confirm against the built arm).
 4. **Servo into the cage.** Seat the gripper servo (#7) in the cage (#12) with the TPU back pad (#6) at the near end. Put the TPU shim (#9) over the far end, then the strap (#8), and screw the strap down with 2x M3 x 8 into the cage-boss inserts. Plug the servo cable in; the hub has a plug well beside it.
 5. **Blade carrier.** Screw the carrier (#21) onto the gripper servo horn with 4x M3 x 5.
 6. **Cage to hub.** 2x M3 x 40 up through the cage ears into the hub inserts. Do this before the ring goes on, because the ring blocks the way for these two screws.
-7. **Ring to cage.** Hold the ring, with its plungers and springs in place, up against the cage floor. Put 3x M3 x 8 in from above, outside the cage walls, into the ring's inserts. Turn the wrist so you can reach each one. Glue the lead-in skirt (#20) on with CA gel. (to confirm: which printed skirt is on the arm.)
+7. **Ring to cage.** Hold the ring, with its plungers and springs in place, up against the cage floor. Put 3x M3 x 8 in from above, outside the cage walls, into the ring's inserts. Turn the wrist so you can reach each one.
 8. Put a light coat of PTFE grease on the ramps and V-seats.
 
 ## 6. Tool (FR1)
